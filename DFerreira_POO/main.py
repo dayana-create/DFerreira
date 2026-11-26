@@ -9,10 +9,23 @@ u = Usuario()
 autenticado = False
 for intento in range(3):
     u.username = input("USUARIO: ").strip()
-    password = getpass.getpass("PASSWORD: ").strip() 
+    password = getpass.getpass("PASSWORD: ").strip() # no se ve al escribir
 
+#Validacion del usuario 
     if u.username == "" or password == "":
         print("El usuario y la contraseña no pueden estar vacios.\n")
+        continue
+
+    # bcrypt trabaja con bytes, por eso se usa encode()
+    if u.login(password.encode("utf-8")):
+        autenticado = True
+        print (f"\nLogin exitoso. Bienvenido/a, {u.username}")
+        break
+    print("Usuario o contraseña incorrectos.\n")
+
+if not autenticado:
+    print("No se pudo iniciar sesion.")
+else:
 
 #main-- luego de que se haga la autenticacion correcta.
     
@@ -25,6 +38,7 @@ for intento in range(3):
         if opcion == "1":
             print("Indicadores permitidos:", ", ".join(INDICADORES_PERMITIDOS))
             codigo = input("Indicador: ").strip().lower()
+# Validación: solo se aceptan los indicadores de la lista
             if codigo not in INDICADORES_PERMITIDOS:
                 print("Error: indicador no permitido.")
                 continue
